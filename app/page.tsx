@@ -1,128 +1,87 @@
-"use client";
+/*
+ * Authors: Gaurab Sapkota and Juan Garcia
+ * Date: December 4, 2026
+ * Description:
+ * This page serves as the homepage of the IMR Movie Portal.
+ * It introduces users to the application's main features.
+ * Navigation links allow users to access the movie library.
+ * The output is a responsive and user-friendly homepage.
+ */
 
-import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import MovieRow from "@/components/MovieRow";
-
-const genres = [
-  "Action",
-  "Animation",
-  "Comedy",
-  "Crime",
-  "Documentary",
-  "Drama",
-  "Horror",
-  "Romance",
-  "Sci-Fi",
-  "Thriller",
-];
-
-const trendingTrailers = [
-  "Star Wars: Starfighter",
-  "Voltron",
-  "Emily in Paris",
-  "Avengers: Doomsday",
-];
-
-const popularMovies = [
-  "Hacksaw Ridge",
-  "Mr. & Mrs. Smith",
-  "Hannibal",
-  "Crank",
-];
-
-const comingSoon = [
-  "Dune: Part Three",
-  "Avengers: Doomsday",
-  "Jumanji: Open World",
-  "Artificial",
-];
-
-const topRated = [
-  "Interstellar",
-  "The Dark Knight",
-  "Inception",
-  "Oppenheimer",
-];
+import Link from "next/link";
 
 export default function Home() {
-  const [searchTerm, setSearchTerm] = useState("");
-
-  const allMovies = [
-    ...trendingTrailers,
-    ...popularMovies,
-    ...comingSoon,
-    ...topRated,
-  ];
-
-  const searchResults = allMovies.filter((movie) =>
-    movie.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
   return (
     <main className="min-h-screen bg-[#141414] text-white">
       <Navbar />
       <HeroSection />
 
-      <div className="px-8 py-10">
-        {/* Categories */}
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold mb-6">
-            Browse Categories
-          </h2>
+      {/* Website features */}
+      <div className="max-w-7xl mx-auto px-8 py-12">
+        <h2 className="text-3xl font-bold mb-8">
+          Explore IMR Movies
+        </h2>
 
-          <div className="flex flex-wrap gap-4">
-            {genres.map((genre) => (
-              <button
-                key={genre}
-                className="
-                  px-6
-                  py-3
-                  rounded-full
-                  bg-zinc-800
-                  hover:bg-yellow-400
-                  hover:text-black
-                  transition
-                "
-              >
-                {genre}
-              </button>
-            ))}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
+            <h3 className="text-xl font-bold text-yellow-400 mb-4">
+              Movie Library
+            </h3>
+
+            <p className="text-zinc-400 mb-6">
+              Browse our movie collection and view movie titles,
+              actors, and release years.
+            </p>
+
+            <Link
+              href="/movies"
+              className="text-yellow-400 hover:underline"
+            >
+              Browse Movies
+            </Link>
           </div>
-        </section>
 
-        {searchTerm && (
-          <MovieRow
-            title={`Search Results (${searchResults.length})`}
-            items={searchResults}
-          />
-        )}
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
+            <h3 className="text-xl font-bold text-yellow-400 mb-4">
+              Search Movies
+            </h3>
 
-        <MovieRow
-          title="Trending Trailers"
-          items={trendingTrailers}
-        />
+            <p className="text-zinc-400 mb-6">
+              Find movies by their title, actors, or release year
+              using our movie search feature.
+            </p>
 
-        <MovieRow
-          title="Most Popular"
-          items={popularMovies}
-        />
+            <Link
+              href="/movies"
+              className="text-yellow-400 hover:underline"
+            >
+              Search Library
+            </Link>
+          </div>
 
-        <MovieRow
-          title="Coming Soon"
-          items={comingSoon}
-        />
+          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
+            <h3 className="text-xl font-bold text-yellow-400 mb-4">
+              Account Access
+            </h3>
 
-        <MovieRow
-          title="Top Rated Movies"
-          items={topRated}
-        />
+            <p className="text-zinc-400 mb-6">
+              Sign in to browse movies or manage movie records
+              with administrator permissions.
+            </p>
+
+            <Link
+              href="/login"
+              className="text-yellow-400 hover:underline"
+            >
+              Sign In
+            </Link>
+          </div>
+
+        </div>
       </div>
-
-      <footer className="border-t border-zinc-800 py-8 text-center text-zinc-500">
-        © 2026 IMR Movie Portal
-      </footer>
     </main>
   );
 }
