@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IMR Movie Portal
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+IMR Movie Portal is a full-stack web application developed for the CPRG 306 Web Development II course at SAIT. The application allows authenticated users to browse and search movies, while administrators can add, edit, and delete movie records.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Team Members
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Juan Garcia — Backend development, database, authentication, integration, and deployment.
+- Gaurab Sapkota — Frontend development, user interface, and navigation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Technologies Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase
+- PostgreSQL
+- Git and GitHub
+- Vercel
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- Responsive user interface
+- User login and logout
+- Role-based access control
+- Movie library connected to Supabase
+- Search by movie title, actor, or release year
+- Add, edit, and delete movie records
+- Input validation and error handling
+- Persistent database storage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## User Permissions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Feature | Administrator | Regular User |
+|---|---|---|
+| View movies | Yes | Yes |
+| Search movies | Yes | Yes |
+| Add movies | Yes | No |
+| Edit movies | Yes | No |
+| Delete movies | Yes | No |
 
-## Deploy on Vercel
+Database permissions are enforced using Supabase Row Level Security (RLS).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Local Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone the GitHub repository.
+2. Run `npm install`.
+3. Create a `.env.local` file using `.env.example` as a reference.
+4. Configure the Supabase URL and publishable key.
+5. Run `npm run dev`.
+6. Open http://localhost:3000 in your browser.
+
+## Deployment
+
+The application is deployed using Vercel.
+
+Live website: https://imr-movie-portal-five.vercel.app
+
+GitHub repository: https://github.com/juancg15/imr-movie-portal
+
+## Course Information
+
+- Institution: Southern Alberta Institute of Technology (SAIT)
+- Course: CPRG 306 — Web Development II
+- Assignment: Full-Stack Web Applications
+- Semester: Fall 2026
