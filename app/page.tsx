@@ -1,69 +1,187 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const genres = [
+  "Action",
+  "Comedy",
+  "Crime",
+  "Drama",
+  "Horror",
+  "Sci-Fi",
+  "Thriller",
+];
+
+const trendingTrailers = [
+  "Star Wars: Starfighter",
+  "Voltron",
+  "Emily in Paris",
+  "Avengers: Doomsday",
+];
+
+const popularMovies = [
+  "Hacksaw Ridge",
+  "Mr. & Mrs. Smith",
+  "Hannibal",
+  "Crank",
+];
+
+const comingSoon = [
+  "Dune: Part Three",
+  "Avengers: Doomsday",
+  "Jumanji: Open World",
+  "Artificial",
+];
+
+function MovieRow({
+  title,
+  items,
+}: {
+  title: string;
+  items: string[];
+}) {
+  return (
+    <section className="mb-12">
+      <div className="flex items-center gap-2 mb-4">
+        <h2 className="text-3xl font-bold">{title}</h2>
+        <span className="text-zinc-400">›</span>
+      </div>
+
+      <div className="flex gap-5 overflow-x-auto pb-4">
+        {items.map((item, index) => (
+          <div
+            key={index}
+            className="
+              min-w-[220px]
+              h-[320px]
+              bg-zinc-800
+              rounded-xl
+              flex items-end
+              p-4
+              hover:scale-105
+              transition-all
+              cursor-pointer
+            "
+          >
+            <h3 className="font-semibold">{item}</h3>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen bg-[#141414] text-white">
+      {/* Navbar */}
+      <nav className="sticky top-0 z-50 bg-black px-8 py-4 flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-yellow-400">
+          IMR Movies
+        </h1>
+
+        <div className="hidden md:flex gap-8">
+          <Link href="/">Home</Link>
+          <Link href="/movies">Movies</Link>
+          <Link href="/watchlist">Watchlist</Link>
+        </div>
+
+        <input
+          type="text"
+          placeholder="Search movies..."
+          className="
+            bg-zinc-800
+            rounded-md
+            px-4
+            py-2
+            text-sm
+            outline-none
+          "
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+      </nav>
+
+      {/* Hero */}
+      <section
+        className="
+          h-[500px]
+          flex
+          items-end
+          bg-gradient-to-r
+          from-black
+          via-black/70
+          to-transparent
+        "
+      >
+        <div className="p-10 max-w-2xl">
+          <h1 className="text-6xl font-bold mb-4">
+            Welcome to IMR Movies
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-xl text-zinc-300 mb-6">
+            Explore trending movies, TV shows,
+            trailers and build your personal watchlist.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <button
+            className="
+              bg-yellow-400
+              text-black
+              font-semibold
+              px-6
+              py-3
+              rounded-lg
+            "
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Browse Movies
+          </button>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <div className="px-8 py-10">
+        {/* Genres */}
+        <div className="mb-12">
+          <h2 className="text-3xl font-bold mb-6">
+            Browse Categories
+          </h2>
+
+          <div className="flex flex-wrap gap-4">
+            {genres.map((genre) => (
+              <button
+                key={genre}
+                className="
+                  px-6
+                  py-3
+                  rounded-full
+                  bg-zinc-800
+                  hover:bg-zinc-700
+                  transition
+                "
+              >
+                {genre}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Rows */}
+        <MovieRow
+          title="Trending Trailers"
+          items={trendingTrailers}
+        />
+
+        <MovieRow
+          title="Most Popular"
+          items={popularMovies}
+        />
+
+        <MovieRow
+          title="Coming Soon"
+          items={comingSoon}
+        />
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-zinc-800 py-8 text-center text-zinc-500">
+        © 2026 IMR Movie Portal
+      </footer>
+    </main>
   );
 }
