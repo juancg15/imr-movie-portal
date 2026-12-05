@@ -26,6 +26,7 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
+          {/* Movie library */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
             <h3 className="text-xl font-bold text-yellow-400 mb-4">
               Movie Library
@@ -44,6 +45,7 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Movie search */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
             <h3 className="text-xl font-bold text-yellow-400 mb-4">
               Search Movies
@@ -62,22 +64,21 @@ export default function Home() {
             </Link>
           </div>
 
+          {/* Account permissions */}
           <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
             <h3 className="text-xl font-bold text-yellow-400 mb-4">
               Account Access
             </h3>
 
             <p className="text-zinc-400 mb-6">
-              Sign in to browse movies or manage movie records
-              with administrator permissions.
+              Registered users can browse and search movies,
+              while administrators can add, edit, and delete
+              movie records.
             </p>
 
-            <Link
-              href="/login"
-              className="text-yellow-400 hover:underline"
-            >
-              Sign In
-            </Link>
+            <p className="text-yellow-400">
+              Role-Based Access
+            </p>
           </div>
 
         </div>

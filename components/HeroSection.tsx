@@ -3,7 +3,7 @@
  * Date: December 4, 2026
  * Description:
  * This component introduces users to the IMR Movie Portal.
- * It provides navigation to the movie library and login page.
+ * It provides navigation to the movie library.
  * It uses responsive styling and decorative background effects.
  * The output is the main homepage banner.
  */
@@ -46,8 +46,8 @@ export default function HeroSection() {
             release years.
           </p>
 
+          {/* Movie library navigation */}
           <div className="flex flex-wrap gap-4">
-
             <Link
               href="/movies"
               className="
@@ -63,25 +63,8 @@ export default function HeroSection() {
             >
               Browse Movies
             </Link>
-
-            <Link
-              href="/login"
-              className="
-                bg-white/10
-                border
-                border-white/20
-                text-white
-                px-10
-                py-5
-                rounded-xl
-                hover:bg-white/20
-                transition
-              "
-            >
-              Sign In
-            </Link>
-
           </div>
+
         </div>
       </div>
     </section>
